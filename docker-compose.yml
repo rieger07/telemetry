@@ -8,7 +8,7 @@ services:
       PORT: 8000
       TELEMETRY_DB_PATH: /data/telemetry.db
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:10001:8000"
     volumes:
       - telemetry_data:/data
     read_only: true
@@ -25,14 +25,12 @@ services:
       options:
         max-size: "5m"
         max-file: "2"
-    # If Nginx Proxy Manager runs in Docker, uncomment this network block
-    # and forward NPM to http://telemetry:8000 instead of the host port.
-    # networks:
-    #   - proxy
+    networks:
+      - docker_default
 
 volumes:
   telemetry_data:
 
-# networks:
-#   proxy:
-#     external: true
+networks:
+  docker_default:
+    external: true
